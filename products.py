@@ -44,9 +44,15 @@ class Product:
         Args:
             quantity: New quantity value
 
+        Raises:
+            ValueError: If quantity is negative
+
         Note:
             Deactivates product if quantity becomes 0
         """
+        if quantity < 0:
+            raise ValueError("Quantity cannot be negative")
+        
         self.quantity = quantity
         if self.quantity == 0:
             self.deactivate()
@@ -88,8 +94,12 @@ class Product:
             float: Total price for the purchase
 
         Raises:
-            ValueError: If quantity exceeds available stock
+            ValueError: If product is inactive, quantity is invalid, or exceeds available stock
         """
+        if not self.is_active():
+            raise ValueError("Product is out of stock")
+        if quantity <= 0:
+            raise ValueError("Quantity must be positive")
         if quantity > self.quantity:
             raise ValueError("Insufficient stock available")
 
